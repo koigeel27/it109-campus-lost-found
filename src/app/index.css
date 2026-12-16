@@ -1,0 +1,323 @@
+:root {
+  color-scheme: light;
+  --color-primary: #4c2a85;
+  --color-primary-hover: #3b1f69;
+  --color-secondary: #6a46c0;
+  --color-accent: #e8a93a;
+  --color-tint: #ede7fa;
+  --color-bg: #f6f3fb;
+  --color-surface: #fff;
+  --color-text: #1f1635;
+  --color-text-muted: #6b6482;
+  --color-border: #e6e0f2;
+  --color-input-border: #857ba0;
+  --color-accent-text: #2a1553;
+  --color-success: #16845b;
+  --color-warning: #c58a24;
+  --color-error: #d64545;
+  --color-error-text: #b93655;
+  --color-info: #6a46c0;
+  --color-warning-text: #6f4a00;
+  --color-link: #5b3aae;
+  --color-background: var(--color-bg);
+  --color-muted: var(--color-text-muted);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 999px;
+  --radius-xl: var(--radius-lg);
+  --shadow-card: 0 1px 2px rgb(31 22 53 / 6%);
+  --shadow-raised: 0 12px 32px rgb(31 22 53 / 16%);
+  --focus-ring: 0 0 0 2px var(--color-surface), 0 0 0 5px var(--color-secondary);
+  --font-sans: "Poppins", system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--color-background);
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  min-height: 44px;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.62;
+}
+
+a {
+  color: var(--color-link);
+  text-underline-offset: 0.18em;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+h1,
+h2,
+h3,
+p {
+  overflow-wrap: anywhere;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 600;
+}
+
+h1 {
+  margin: 0 0 0.4rem;
+  color: var(--color-text);
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  line-height: 1.2;
+}
+
+.center {
+  margin-top: 3rem;
+  text-align: center;
+}
+
+.card {
+  width: min(100% - 2rem, 34rem);
+  margin: clamp(1.5rem, 8vh, 5rem) auto;
+  padding: clamp(1.25rem, 4vw, 2.25rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.card h1 {
+  margin-bottom: 0.5rem;
+}
+
+.sub {
+  margin: 0 0 1.5rem;
+  color: var(--color-muted);
+}
+
+label {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 1rem;
+  color: var(--color-text);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--color-input-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+textarea {
+  min-height: 7rem;
+  resize: vertical;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
+.card form > button[type="submit"],
+.card > form > button[type="submit"] {
+  width: 100%;
+  margin-top: 1.25rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  background: var(--color-primary);
+  color: #fff;
+  font-weight: 600;
+}
+
+.card form > button[type="submit"]:hover:not(:disabled),
+.card > form > button[type="submit"]:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+}
+
+.link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 0.45rem 0.65rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-link);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.link:hover {
+  background: var(--color-tint);
+  color: var(--color-primary);
+}
+
+.password-field {
+  margin-top: 1rem;
+}
+
+.password-field > label {
+  margin-top: 0;
+}
+
+.password-input-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.5rem;
+  align-items: center;
+  margin-top: 0.4rem;
+}
+
+.password-toggle {
+  width: auto;
+  min-height: 44px;
+}
+
+.message {
+  margin-top: 1rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid #f1c5c6;
+  border-radius: var(--radius-md);
+  background: #fff5f5;
+  color: #8f1d27;
+}
+
+.message.ok {
+  border-color: #b9dfcf;
+  background: #effaf5;
+  color: #146847;
+}
+
+.name {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.dashboard-shell {
+  width: min(100% - 2rem, 34rem);
+  margin: clamp(1.5rem, 8vh, 5rem) auto;
+}
+
+.dashboard-card {
+  width: 100%;
+  margin: 0;
+}
+
+.dashboard-email {
+  overflow-wrap: anywhere;
+}
+
+.dash-modal-backdrop {
+  position: fixed;
+  z-index: 70;
+  display: grid;
+  align-items: end;
+  padding: 0;
+  background: rgb(31 22 53 / 58%);
+  inset: 0;
+}
+
+.dash-modal {
+  width: 100%;
+  max-width: 560px;
+  max-height: 100vh;
+  max-height: 100dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: clamp(1.1rem, 3vw, 1.75rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-raised);
+}
+
+.dash-modal h2 {
+  margin: 0 0 1rem;
+  color: var(--color-primary);
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  line-height: 1.25;
+}
+
+@media (max-width: 480px) {
+  .dashboard-shell {
+    width: calc(100% - 1.5rem);
+  }
+
+  .dashboard-card {
+    padding: 1.25rem;
+  }
+}
+
+@media (min-width: 640px) {
+  .dash-modal-backdrop {
+    place-items: center;
+    padding: 1.5rem;
+  }
+
+  .dash-modal {
+    width: min(100%, 560px);
+    max-height: min(90vh, 52rem);
+    max-height: min(90dvh, 52rem);
+    border-radius: var(--radius-xl);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

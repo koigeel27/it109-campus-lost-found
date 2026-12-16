@@ -1,0 +1,51 @@
+# IT-109 setup: PowerShell command checklist
+
+Run these commands in order. Read the main setup guide before running database reset or hosted-project commands.
+
+## 1. Verify tools
+git --version
+node --version
+npm --version
+docker --version
+docker info
+
+## 2. Clone (replace the URL; confirm branch with project lead)
+Set-Location $HOME\Documents
+git clone --branch feature/final-submission <REPOSITORY_URL> it109
+Set-Location .\it109
+git branch --show-current
+git status --short --branch
+
+## 3. Install packages
+npm ci
+
+## 4. Start local Supabase (Docker Desktop must already be running)
+npx --yes supabase@latest --version
+npx --yes supabase@latest start
+npx --yes supabase@latest status
+
+## 5. Optional local DB rebuild — ONLY after project lead approval
+# WARNING: destroys the local Supabase database and reapplies migrations.
+npx --yes supabase@latest db reset
+
+## 6. Configure frontend
+Copy-Item .env.example .env
+notepad .env
+# Use local URL + local anon key from `supabase status`.
+# Never put backend secrets in VITE_ variables.
+
+## 7. Start frontend in a second PowerShell window
+npm run dev
+
+## 8. Check local ports (compare against actual `supabase status`)
+Test-NetConnection 127.0.0.1 -Port 54321
+Test-NetConnection 127.0.0.1 -Port 54322
+Test-NetConnection 127.0.0.1 -Port 54323
+
+## 9. Stop frontend (Ctrl+C), then stop local Supabase when finished
+npx --yes supabase@latest stop
+
+## Never run without explicit project-lead authorization
+# npx --yes supabase@latest db push
+# npx --yes supabase@latest functions deploy
+# npx --yes supabase@latest secrets set

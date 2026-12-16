@@ -1,0 +1,27 @@
+# Used by `supabase functions deploy`. The services check the user's token
+# themselves (AuthService), so the gateway check is off for them.
+# systems-health keeps the default gateway check (verify_jwt = true).
+project_id = "campus-lost-found"
+
+[auth]
+# Local-development minimum. Managed/hosted projects must mirror this in the
+# Supabase Dashboard; this file is not a deployment of hosted auth settings.
+minimum_password_length = 12
+
+[functions.accounts-service]
+verify_jwt = false
+
+[functions.items-service]
+verify_jwt = false
+
+[functions.claims-service]
+verify_jwt = false
+
+[functions.webhook-claim-created]
+verify_jwt = false
+
+[functions.rpc-daily-summary]
+verify_jwt = false
+
+[functions.systems-health]
+verify_jwt = true

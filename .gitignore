@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+.env.test.local
+node_modules/
+dist/
+coverage/
+.vite/
+supabase/.temp/
+supabase/.env.local
+*.log
+*.zip

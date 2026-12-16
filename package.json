@@ -1,0 +1,37 @@
+{
+  "name": "campus-lost-found-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:functions": "deno test supabase/functions/_tests",
+    "test:functions:node": "node --experimental-transform-types --test supabase/functions/_tests/*.test.ts",
+    "scan:secrets": "node scripts/scan-secrets.mjs",
+    "smoke": "node scripts/api-smoke.mjs",
+    "security": "node scripts/security-check.mjs",
+    "check": "npm run scan:secrets && npm run check:boundaries && npm test && npm run build",
+    "scan:history": "node scripts/scan-history.mjs",
+    "check:boundaries": "node scripts/check-boundaries.mjs",
+    "hooks:install": "node scripts/install-hooks.mjs"
+  },
+  "dependencies": {
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.118.0",
+    "imagescript": "^4.3.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "6.6.3",
+    "@testing-library/react": "^16.1.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "jsdom": "^31.0.1",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  }
+}

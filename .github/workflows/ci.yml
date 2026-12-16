@@ -1,0 +1,30 @@
+name: CI
+on:
+  push:
+  pull_request:
+
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run scan:secrets
+      - run: npm run scan:history
+      - run: npm run check:boundaries
+      - run: npm test
+      - run: npm run build
+      - run: npm audit --audit-level=high
+      - name: Built bundle has no server-only secret names
+        run: "! grep -rEl 'service_role|SERVICE_ROLE_KEY|RESEND_API_KEY|WEBHOOK_SECRET|SERVICE_TOKEN' dist"
+
+  backend-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with: { deno-version: v2.x }
+      - run: deno test supabase/functions/_tests
